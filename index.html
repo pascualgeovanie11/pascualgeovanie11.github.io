@@ -47,7 +47,7 @@ body{background:#0e0e18;color:#fff;overflow:hidden}body.light{background:#f5f5f7
 <div class="menuItem" onclick="nav('wallet')">💼 Wallet</div>
 <div class="menuItem" onclick="nav('settings')">⚙️ Settings</div>
 </div>
-<div class="footer"><a href="#" onclick="openInfo('about')">About</a><a href="#" onclick="openInfo('privacy')">Privacy</a><a href="#" onclick="openInfo('terms')">Terms</a><div style="margin-top:8px">App Wallet: GBRC3...SXCLM Connected<br>Token: GD3OIJAV...2BS<br>Not affiliated with Pi. 13+<br>v2.0 Mainnet Migration</div></div>
+<div class="footer"><a href="#" onclick="openInfo('about')">About</a><a href="#" onclick="openInfo('privacy')">Privacy</a><a href="#" onclick="openInfo('terms')">Terms</a><div style="margin-top:8px">App Wallet: GCOQ7...VEJ47U Connected (Mainnet)<br>Token: GD3OIJAV...2BS<br>Not affiliated with Pi. 13+<br>v2.0 Mainnet Migration</div></div>
 </div>
 <div class="content" id="globalView"><div class="chatBox" id="chatBox"><div style="font-size:12px;color:#888">5LIFE Chat <span id="nowPHT"></span></div><div class="msg">Welcome Pioneers! Activate wallet to claim daily 5 5LIFE.</div></div><div class="inputBar"><input id="msgInput" placeholder="Message all Pioneers"><button class="sendBtn" onclick="sendMsg()">➤</button></div></div>
 <div class="content" id="dmView" style="display:none"><div class="searchBox"><input id="dmSearch" placeholder="Enter Pi username..."><button onclick="startDM()" style="background:#8b5cf6;color:#fff;border:none;padding:6px 12px;border-radius:8px">Go</button></div><div class="chatBox" id="dmBox"><div style="text-align:center;color:#666;margin-top:40px">No DMs yet.</div></div><div class="inputBar"><input id="dmInput" placeholder="Direct message..."><button class="sendBtn" onclick="sendDM()">➤</button></div></div>
@@ -57,8 +57,8 @@ body{background:#0e0e18;color:#fff;overflow:hidden}body.light{background:#f5f5f7
 <div style="font-size:48px;color:#fbbf24;font-weight:bold;margin-top:10px"><span id="wBal">0</span> <span style="font-size:18px;color:#fff">5LIFE</span></div>
 <button id="checkInBtn" class="btn btnPrimary" onclick="checkIn()">📅 Daily check-in: +5 5LIFE</button>
 <div id="payStatus" class="statusBox" style="display:none"></div>
-<div style="font-size:12px;color:#aaa;margin-top:12px">App Wallet: GBRC3L56...SXCLM (Mainnet) - Real Payment via Server</div></div>
-<div class="walletCard"><div style="font-size:13px;font-weight:bold">Token & App Wallet</div><div class="token"><span>GD3OIJAV677OHQDZ25QXVDMWAD3AKJ6CGBMXKXZLGTBVUFC4TN2EX2BS (5LIFE Token)</span><span onclick="copyToken()" style="cursor:pointer">📋</span></div><div class="token" style="margin-top:8px"><span>GBRC3L56XKGN2QBO37XERUOQNNIQW6YQLIZRJX45YPRQDBHWCGBSXCLM</span><span style="color:#22c55e">✓ Mainnet</span></div></div>
+<div style="font-size:12px;color:#aaa;margin-top:12px">App Wallet: GCOQ7G3LTKUJ3VCCKC7AJV2RU56NYEBJG2LUOEU4EY54POFNOAVEJ47U (Mainnet) - Real Payment via Server</div></div>
+<div class="walletCard"><div style="font-size:13px;font-weight:bold">Token & App Wallet</div><div class="token"><span>GD3OIJAV677OHQDZ25QXVDMWAD3AKJ6CGBMXKXZLGTBVUFC4TN2EX2BS (5LIFE Token)</span><span onclick="copyToken()" style="cursor:pointer">📋</span></div><div class="token" style="margin-top:8px"><span>GCOQ7G3LTKUJ3VCCKC7AJV2RU56NYEBJG2LUOEU4EY54POFNOAVEJ47U</span><span style="color:#22c55e">✓ Mainnet</span></div></div>
 <div class="walletCard"><div style="font-weight:bold">History</div><div id="txHist" style="text-align:center;color:#666;padding:20px;font-size:13px">No transactions yet.</div></div>
 </div>
 <div class="content" id="settingsView" style="display:none;overflow:auto">
@@ -70,90 +70,89 @@ body{background:#0e0e18;color:#fff;overflow:hidden}body.light{background:#f5f5f7
 <script>
 Pi.init({version:"2.0",sandbox:false});
 const TOKEN="GD3OIJAV677OHQDZ25QXVDMWAD3AKJ6CGBMXKXZLGTBVUFC4TN2EX2BS";
-const APP_WALLET="GBRC3L56XKGN2QBO37XERUOQNNIQW6YQLIZRJX45YPRQDBHWCGBSXCLM";
+const APP_WALLET="GCOQ7G3LTKUJ3VCCKC7AJV2RU56NYEBJG2LUOEU4EY54POFNOAVEJ47U";
 let accessToken=null;
 let pioneers=JSON.parse(localStorage.getItem('pioneers')||'["geovaniepascual"]');
 let isActivating=false;
-
 function onIncompletePayment(payment){
-  console.log("Incomplete payment found", payment);
-  return fetch('/api/payments/complete',{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({paymentId:payment.identifier, txid:payment.transaction?.txid})
-  });
+console.log("Incomplete payment found", payment);
+return fetch('/api/payments/complete',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({paymentId:payment.identifier, txid:payment.transaction?.txid})
+});
 }
 async function verifyOnServer(token){
-  const res=await fetch('/api/verify',{method:'POST',headers:{Authorization:`Bearer ${token}`}});
-  if(!res.ok) throw new Error('Verify failed');
-  return res.json();
+const res=await fetch('/api/verify',{method:'POST',headers:{Authorization:`Bearer ${token}`}});
+if(!res.ok) throw new Error('Verify failed');
+return res.json();
 }
-
 function toggleMenu(){document.getElementById('sidebar').classList.toggle('open')}
 function nav(p){
-  document.getElementById('sidebar').classList.remove('open');
-  ['global','wallet','settings','dm','pioneers'].forEach(v=>{document.getElementById(v+'View').style.display='none'});
-  document.getElementById(p+'View').style.display='flex';
-  if(p=='wallet'||p=='settings')document.getElementById(p+'View').style.display='block';
-  document.getElementById('pageTitle').innerText={global:'Global Chat',wallet:'Wallet',settings:'Settings',dm:'Direct Messages',pioneers:'Pioneers'}[p];
-  document.querySelectorAll('.menuItem').forEach(m=>m.classList.remove('active'));
-  const idx={global:0,dm:1,pioneers:2,wallet:3,settings:4}[p];
-  document.querySelectorAll('.menuItem')[idx].classList.add('active');
-  if(p=='pioneers')renderPioneers();
+document.getElementById('sidebar').classList.remove('open');
+['global','wallet','settings','dm','pioneers'].forEach(v=>{document.getElementById(v+'View').style.display='none'});
+document.getElementById(p+'View').style.display='flex';
+if(p=='wallet'||p=='settings')document.getElementById(p+'View').style.display='block';
+document.getElementById('pageTitle').innerText={global:'Global Chat',wallet:'Wallet',settings:'Settings',dm:'Direct Messages',pioneers:'Pioneers'}[p];
+document.querySelectorAll('.menuItem').forEach(m=>m.classList.remove('active'));
+const idx={global:0,dm:1,pioneers:2,wallet:3,settings:4}[p];
+document.querySelectorAll('.menuItem')[idx].classList.add('active');
+if(p=='pioneers')renderPioneers();
 }
 function updatePHT(){const now=new Date().toLocaleString("en-US",{timeZone:"Asia/Manila",hour:"2-digit",minute:"2-digit",hour12:true})+" PHT";document.getElementById('nowPHT').innerText=now;}updatePHT();setInterval(updatePHT,60000);
 function copyToken(){navigator.clipboard.writeText(TOKEN);alert("Copied");}
 function updateBal(){let b=localStorage.getItem('5life')||0;document.getElementById('bal').innerText=b;document.getElementById('uBal').innerText=b;document.getElementById('wBal').innerText=b;document.getElementById('setName').innerText=document.getElementById('uName').innerText;}
-
 async function activate(){
-  if(localStorage.getItem('walletActivated')=='true'){alert("Already activated!");return;}
-  if(isActivating) return;
-  isActivating=true;
-  let btn=document.getElementById('activateBtn');
-  btn.disabled=true; btn.innerText="⏳ Processing...";
-  document.getElementById('payStatus').style.display='block';
-  document.getElementById('payStatus').innerHTML='⏳ Authenticating...';
-  try{
-    const auth=await Pi.authenticate(['username','payments'],onIncompletePayment);
-    accessToken=auth.accessToken;
-    const verified=await verifyOnServer(accessToken);
-    document.getElementById('uName').innerText=verified.username;
-    document.getElementById('av').innerText=verified.username.slice(0,2).toUpperCase();
-    document.getElementById('payStatus').innerHTML='⏳ Creating 1 Pi Mainnet Payment to GBRC3...SXCLM - Pi Wallet popup lalabas...';
-    Pi.createPayment({amount:1,memo:"5LIFE Chat - Mainnet Activation - 1 Pi",metadata:{app_wallet:APP_WALLET,action:"activate_mainnet"}},{
-      onReadyForServerApproval: async (paymentId)=>{
-        document.getElementById('payStatus').innerHTML='PaymentID: '+paymentId+'<br>⏳ Approving via secure server...';
-        await fetch('/api/payments/approve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId})});
-      },
-      onReadyForServerCompletion: async (paymentId, txid)=>{
-        document.getElementById('payStatus').innerHTML='⏳ Completing tx: '+txid+' via server...';
-        const res=await fetch('/api/payments/complete',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${accessToken}`},body:JSON.stringify({paymentId, txid})});
-        const data=await res.json();
-        if(res.ok){
-          document.getElementById('payStatus').innerHTML='🎉 SUCCESS! Mainnet TxID: '+txid+'<br>GBRC3...SXCLM received 1 Pi Mainnet<br>+5 5LIFE bonus!';
-          let b=parseInt(localStorage.getItem('5life')||0)+5;localStorage.setItem('5life',b);localStorage.setItem('walletActivated','true');updateBal();
-          btn.innerText="✅ Wallet Activated (Mainnet)"; btn.disabled=true;
-          document.getElementById('txHist').innerHTML=`<div style="text-align:left">+5 5LIFE - Paid 1 Pi Mainnet to GBRC3...SXCLM - ${txid} - ${new Date().toLocaleString("en-US",{timeZone:"Asia/Manila"})}</div>`+document.getElementById('txHist').innerHTML;
-        } else {
-          document.getElementById('payStatus').innerHTML='❌ Complete failed: '+JSON.stringify(data);
-          btn.disabled=false; btn.innerText="💼 Activate (1 Pi)";
-        }
-        isActivating=false;
-      },
-      onCancel: ()=>{document.getElementById('payStatus').innerHTML='❌ Cancelled';btn.disabled=false;btn.innerText="💼 Activate (1 Pi)";isActivating=false;},
-      onError: (e)=>{document.getElementById('payStatus').innerHTML='❌ Error: '+e;btn.disabled=false;btn.innerText="💼 Activate (1 Pi)";isActivating=false;}
-    });
-  }catch(e){document.getElementById('payStatus').innerHTML='❌ Auth failed: '+e;btn.disabled=false;btn.innerText="💼 Activate (1 Pi)";isActivating=false;}
+if(localStorage.getItem('walletActivated')=='true'){alert("Already activated!");return;}
+if(isActivating) return;
+isActivating=true;
+let btn=document.getElementById('activateBtn');
+btn.disabled=true;
+btn.innerText="⏳ Processing...";
+document.getElementById('payStatus').style.display='block';
+document.getElementById('payStatus').innerHTML='⏳ Authenticating...';
+try{
+const auth=await Pi.authenticate(['username','payments'],onIncompletePayment);
+accessToken=auth.accessToken;
+const verified=await verifyOnServer(accessToken);
+document.getElementById('uName').innerText=verified.username;
+document.getElementById('av').innerText=verified.username.slice(0,2).toUpperCase();
+document.getElementById('payStatus').innerHTML='⏳ Creating 1 Pi Mainnet Payment to GCOQ7...VEJ47U - Pi Wallet popup lalabas...';
+Pi.createPayment({amount:1,memo:"5LIFE Chat - Mainnet Activation - 1 Pi",metadata:{app_wallet:APP_WALLET,action:"activate_mainnet"}},{
+onReadyForServerApproval: async (paymentId)=>{
+document.getElementById('payStatus').innerHTML='PaymentID: '+paymentId+'<br>⏳ Approving via secure server...';
+await fetch('/api/payments/approve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paymentId})});
+},
+onReadyForServerCompletion: async (paymentId, txid)=>{
+document.getElementById('payStatus').innerHTML='⏳ Completing tx: '+txid+' via server...';
+const res=await fetch('/api/payments/complete',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${accessToken}`},body:JSON.stringify({paymentId, txid})});
+const data=await res.json();
+if(res.ok){
+document.getElementById('payStatus').innerHTML='🎉 SUCCESS! Mainnet TxID: '+txid+'<br>GCOQ7...VEJ47U received 1 Pi Mainnet<br>+5 5LIFE bonus!';
+let b=parseInt(localStorage.getItem('5life')||0)+5;localStorage.setItem('5life',b);localStorage.setItem('walletActivated','true');updateBal();
+btn.innerText="✅ Wallet Activated (Mainnet)";
+btn.disabled=true;
+document.getElementById('txHist').innerHTML=`<div style="text-align:left">+5 5LIFE - Paid 1 Pi Mainnet to GCOQ7...VEJ47U - ${txid} - ${new Date().toLocaleString("en-US",{timeZone:"Asia/Manila"})}</div>`+document.getElementById('txHist').innerHTML;
+} else {
+document.getElementById('payStatus').innerHTML='❌ Complete failed: '+JSON.stringify(data);
+btn.disabled=false;
+btn.innerText="💼 Activate (1 Pi)";
 }
-
+isActivating=false;
+},
+onCancel: ()=>{document.getElementById('payStatus').innerHTML='❌ Cancelled';btn.disabled=false;btn.innerText="💼 Activate (1 Pi)";isActivating=false;},
+onError: (e)=>{document.getElementById('payStatus').innerHTML='❌ Error: '+e;btn.disabled=false;btn.innerText="💼 Activate (1 Pi)";isActivating=false;}
+});
+}catch(e){document.getElementById('payStatus').innerHTML='❌ Auth failed: '+e;btn.disabled=false;btn.innerText="💼 Activate (1 Pi)";isActivating=false;}
+}
 function checkIn(){
-  let last=localStorage.getItem('lastCheckIn');
-  if(last && Date.now()-parseInt(last) < 86400000){alert("Naka-claim ka na today! Bukas ulit - 24h cycle.");return;}
-  if(localStorage.getItem('walletActivated')!='true'){alert("Activate wallet first with 1 Pi Mainnet!");return;}
-  let b=parseInt(localStorage.getItem('5life')||0)+5;localStorage.setItem('5life',b);localStorage.setItem('lastCheckIn',Date.now());updateBal();
-  document.getElementById('txHist').innerHTML=`<div style="text-align:left">+5 5LIFE Daily - ${new Date().toLocaleString("en-US",{timeZone:"Asia/Manila"})}</div>`+document.getElementById('txHist').innerHTML;
-  let btn=document.getElementById('checkInBtn');btn.disabled=true;btn.innerText="✅ Claimed Today";
-  alert("+5 5LIFE claimed! Balik bukas.");
+let last=localStorage.getItem('lastCheckIn');
+if(last && Date.now()-parseInt(last) < 86400000){alert("Naka-claim ka na today! Bukas ulit - 24h cycle.");return;}
+if(localStorage.getItem('walletActivated')!='true'){alert("Activate wallet first with 1 Pi Mainnet!");return;}
+let b=parseInt(localStorage.getItem('5life')||0)+5;localStorage.setItem('5life',b);localStorage.setItem('lastCheckIn',Date.now());updateBal();
+document.getElementById('txHist').innerHTML=`<div style="text-align:left">+5 5LIFE Daily - ${new Date().toLocaleString("en-US",{timeZone:"Asia/Manila"})}</div>`+document.getElementById('txHist').innerHTML;
+let btn=document.getElementById('checkInBtn');btn.disabled=true;btn.innerText="✅ Claimed Today";
+alert("+5 5LIFE claimed! Balik bukas.");
 }
 function sendMsg(){let i=document.getElementById('msgInput');if(!i.value)return;let box=document.getElementById('chatBox');let d=document.createElement('div');d.style.alignSelf='flex-end';d.style.textAlign='right';d.innerHTML=`<div class="msg me">${i.value}</div><div class="time">${new Date().toLocaleTimeString("en-US",{timeZone:"Asia/Manila",hour:"2-digit",minute:"2-digit"})} PHT</div>`;box.appendChild(d);i.value='';box.scrollTop=box.scrollHeight;}
 function renderPioneers(){let box=document.getElementById('pioneersBox');box.innerHTML=pioneers.map(u=>`<div class="userCard" style="cursor:pointer" onclick="startDMFrom('${u}')"><div class="avatar">${u.slice(0,2).toUpperCase()}</div><div><div>${u}</div><div style="font-size:12px;color:#888">Tap to message</div></div></div>`).join('');}
@@ -164,13 +163,13 @@ function sendDM(){let i=document.getElementById('dmInput');if(!i.value)return;le
 function toggleDark(){document.body.classList.toggle('light');document.getElementById('darkSwitch').classList.toggle('on');localStorage.setItem('dark',document.body.classList.contains('light')?'off':'on');}
 function toggleAds(){document.getElementById('adsSwitch').classList.toggle('on');localStorage.setItem('hideAds',document.getElementById('adsSwitch').classList.contains('on'));}
 function toggleNotif(){document.getElementById('notifSwitch').classList.toggle('on');}
-function openInfo(t){let c="";if(t=='about')c=`<h2>About</h2><p>5LIFE Chat - Mainnet Migration using App Wallet GBRC3...SXCLM & Token GD3OIJAV...2BS<br>Secure backend - API Key stays on server.</p>`;if(t=='privacy')c=`<h2>Privacy</h2><p>Local storage + server-side Pi verification only.</p>`;if(t=='terms')c=`<h2>Terms</h2><p>13+, Mainnet Payment 1 Pi to GBRC3...SXCLM.</p>`;document.getElementById('infoContent').innerHTML=c;document.getElementById('infoModal').style.display='block';}
+function openInfo(t){let c="";if(t=='about')c=`<h2>About</h2><p>5LIFE Chat - Mainnet Migration using App Wallet GCOQ7...VEJ47U & Token GD3OIJAV...2BS<br>Secure backend - API Key stays on server.</p>`;if(t=='privacy')c=`<h2>Privacy</h2><p>Local storage + server-side Pi verification only.</p>`;if(t=='terms')c=`<h2>Terms</h2><p>13+, Mainnet Payment 1 Pi to GCOQ7...VEJ47U.</p>`;document.getElementById('infoContent').innerHTML=c;document.getElementById('infoModal').style.display='block';}
 function closeInfo(){document.getElementById('infoModal').style.display='none';}
 renderPioneers();updateBal();
-if(localStorage.getItem('walletActivated')=='true'){let btn=document.getElementById('activateBtn');btn.innerText="✅ Wallet Activated (Mainnet)";btn.disabled=true;document.getElementById('payStatus').style.display='block';document.getElementById('payStatus').innerHTML='✅ Mainnet Wallet Activated - GBRC3...SXCLM ✓';}
+if(localStorage.getItem('walletActivated')=='true'){let btn=document.getElementById('activateBtn');btn.innerText="✅ Wallet Activated (Mainnet)";btn.disabled=true;document.getElementById('payStatus').style.display='block';document.getElementById('payStatus').innerHTML='✅ Mainnet Wallet Activated - GCOQ7...VEJ47U ✓';}
 if(localStorage.getItem('lastCheckIn') && Date.now()-parseInt(localStorage.getItem('lastCheckIn')) < 86400000){let btn=document.getElementById('checkInBtn');btn.disabled=true;btn.innerText="✅ Claimed Today - Come back tomorrow";}
 if(localStorage.getItem('dark')=='off'){document.body.classList.add('light');document.getElementById('darkSwitch').classList.remove('on');}
 if(localStorage.getItem('hideAds')=='true'){document.getElementById('adsSwitch').classList.add('on');}
 </script>
 </body>
-</html> 
+</html>
